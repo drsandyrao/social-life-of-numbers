@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentContainer from '../components/ContentContainer.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import DataMotif from '../components/DataMotif.astro';
+
+const colours = [
+  ['Paper', '#F7F2E9', 'Primary page background'], ['Paper light', '#FCF9F3', 'Raised editorial surface'],
+  ['Ink', '#263235', 'Primary text'], ['Muted ink', '#566466', 'Secondary text'],
+  ['Terracotta', '#A64E35', 'Emphasis and active states'], ['Terracotta dark', '#783623', 'Links on light surfaces'],
+  ['Teal', '#2C6260', 'Secondary emphasis'], ['Sage', '#D9DED2', 'Quiet supporting surface'],
+];
+const spacing = ['2xs · 0.25rem', 'xs · 0.5rem', 'sm · 0.75rem', 'md · 1rem', 'lg · 1.5rem', 'xl · 2rem', '2xl · 3rem', '3xl · 4.5rem', '4xl · 6.5rem'];
+---
+<BaseLayout title="Style Guide — The Social Life of Numbers" description="Design system for The Social Life of Numbers.">
+  <section class="guide-hero">
+    <ContentContainer>
+      <p class="eyebrow">Design system</p>
+      <h1>Visual language <span>for the web.</span></h1>
+      <p class="lead">A warm, spacious editorial system that translates the book’s visual character for responsive pages.</p>
+      <DataMotif variant="journey" label="A dotted line rising across the page, representing the journey of a number" />
+    </ContentContainer>
+  </section>
+
+  <section class="guide-section" id="foundations">
+    <ContentContainer>
+      <SectionHeading eyebrow="01 · Foundations" title="Colour and surface" description="Warm neutrals hold the page; terracotta and teal provide restrained emphasis. All core text combinations meet WCAG AA contrast requirements." />
+      <div class="swatch-grid">
+        {colours.map(([name, value, use]) => <article class="swatch"><div class="swatch__colour" style={`--swatch:${value}`}></div><h3>{name}</h3><code>{value}</code><p>{use}</p></article>)}
+      </div>
+      <div class="contrast-note callout callout--quiet"><p class="callout__label">Contrast note</p><p>Ink, muted ink, terracotta dark, and teal are approved for text on paper. Terracotta is reserved for large text, borders, and decorative emphasis unless paired with a darker treatment.</p></div>
+    </ContentContainer>
+  </section>
+
+  <section class="guide-section guide-section--paper-light" id="type">
+    <ContentContainer>
+      <SectionHeading eyebrow="02 · Typography" title="Editorial hierarchy, readable rhythm" description="A bookish serif carries display language. A clear humanist sans serif supports navigation, labels, and sustained reading." />
+      <div class="type-specimens">
+        <article><p class="specimen-label">Display / 1</p><p class="type-display">Every number has a history.</p></article>
+        <article><p class="specimen-label">Heading / 2</p><p class="type-h2">Begin with the question.</p></article>
+        <article><p class="specimen-label">Heading / 3</p><p class="type-h3">Measurement is translation.</p></article>
+        <article><p class="specimen-label">Lead</p><p class="lead">The type scale is fluid at large sizes and fixed for body text, protecting readability at narrow widths and high browser zoom.</p></article>
+        <article><p class="specimen-label">Body</p><p class="body-demo">Numbers arrive with context. Their meanings are shaped by questions, definitions, measures, samples, analytical choices, and the claims made from them.</p></article>
+        <article><p class="specimen-label">Small / label</p><p class="eyebrow">Questions · definitions · consequences</p></article>
+      </div>
+    </ContentContainer>
+  </section>
+
+  <section class="guide-section" id="actions">
+    <ContentContainer>
+      <SectionHeading eyebrow="03 · Actions" title="Links, buttons, and focus" description="Actions are direct and text-led. Underlines remain visible for links, and every interactive element receives the same high-contrast focus treatment." />
+      <div class="component-row"><a href="#cards">An editorial text link</a><a class="button button--primary" href="#cards">Primary action <span aria-hidden="true">→</span></a><a class="button button--secondary" href="#cards">Secondary action</a><button class="button button--quiet" type="button">Quiet action</button></div>
+      <p class="focus-instruction">Use the Tab key to inspect the visible focus states above.</p>
+    </ContentContainer>
+  </section>
+
+  <section class="guide-section guide-section--sage" id="cards">
+    <ContentContainer>
+      <SectionHeading eyebrow="04 · Components" title="Cards and callouts" description="Components use fine rules, open space, and typographic contrast to create quiet editorial structure." />
+      <div class="card-grid">
+        <article class="card"><p class="card__number">01</p><h3>Editorial card</h3><p>For pathways, resources, and related material. The rule gives structure without turning content into an app tile.</p><a href="#motifs">See decorative motifs</a></article>
+        <article class="card card--accent"><p class="card__number">02</p><h3>Accent card</h3><p>For a selected idea or especially important point. Colour is used sparingly and remains readable.</p><a href="#motifs">Continue reading</a></article>
+        <article class="card card--plain"><p class="card__number">03</p><h3>Open card</h3><p>For lighter groupings where a surrounding border would feel too heavy.</p><a href="#spacing">View spacing</a></article>
+      </div>
+      <div class="callout-grid">
+        <aside class="callout callout--question"><p class="callout__label">A question to carry</p><p>What had to be decided before this number could exist?</p></aside>
+        <aside class="callout callout--note"><p class="callout__label">Editorial note</p><p>Use callouts for orientation, limits, and reflective questions.</p></aside>
+      </div>
+    </ContentContainer>
+  </section>
+
+  <section class="guide-section" id="motifs">
+    <ContentContainer>
+      <SectionHeading eyebrow="05 · Motifs" title="Dots, lines, curves, and landscapes" description="Data imagery stays abstract and quiet: points suggest observations, fine lines suggest relation and travel, and translucent landscape bands connect the site to the book’s grounded visual world." />
+      <div class="motif-grid"><DataMotif variant="field" label="A restrained field of coloured data points" /><DataMotif variant="journey" label="A sequence of observations connected by a curved line" /></div>
+    </ContentContainer>
+    <DataMotif variant="landscape" label="Layered abstract landscape forms in sage, rose, and teal" />
+  </section>
+
+  <section class="guide-section guide-section--ink" id="spacing">
+    <ContentContainer>
+      <SectionHeading eyebrow="06 · Layout" title="Space is part of the argument" description="A consistent spacing scale, bounded reading measures, and fluid wide containers create calm without sacrificing orientation." />
+      <div class="spacing-list">{spacing.map((item, index) => <div><span>{item}</span><i style={`--space-step:${index + 1}`}></i></div>)}</div>
+      <div class="width-demo"><div class="width-demo__wide">Wide · 72rem</div><div class="width-demo__reading">Reading · 44rem</div><div class="width-demo__narrow">Narrow · 34rem</div></div>
+      <p class="breakpoint-note"><strong>Responsive thresholds:</strong> compact at 40rem, stacked at 56rem, and wide editorial layout above 72rem. Components respond fluidly to available space.</p>
+    </ContentContainer>
+  </section>
+</BaseLayout>

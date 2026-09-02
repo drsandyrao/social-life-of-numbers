@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentContainer from '../components/ContentContainer.astro';
+import PageIntro from '../components/PageIntro.astro';
+const sections = [['Current year', '2026 symposium information will be published here as it becomes available.'], ['Program', 'The confirmed program and schedule will be added here.'], ['Abstracts and posters', 'Approved abstracts, posters, and accessible formats will be added with participant consent.'], ['Archive', 'Future annual programs and symposium materials will form a year-based archive.']];
+---
+<BaseLayout title="Virtual Symposium — The Social Life of Numbers" description="The permanent home of the annual Social Life of Numbers Virtual Research-in-Development Symposium.">
+  <PageIntro eyebrow="Annual virtual symposium" title="Research in development, shared in public." introduction="The permanent home of the annual Social Life of Numbers Virtual Research-in-Development Symposium, an accessible public scholarly gathering." />
+  <section class="page-section"><ContentContainer><div class="current-year"><p class="eyebrow">Current year · 2026</p><h2>The Social Life of Numbers Virtual Research-in-Development Symposium</h2><p>Emerging researchers gather virtually to share studies in development and make visible how questions, definitions, measurement, sampling, and methodological decisions shape the numbers research produces.</p><p class="event-line"><time datetime="2026-12-09">December 9, 2026</time><span>Virtual symposium</span><span>Wilfrid Laurier University</span></p></div></ContentContainer></section>
+  <section class="page-section page-section--paper-light"><ContentContainer><ol class="section-index-list">{sections.map(([title, description], index) => <li><span>{String(index + 1).padStart(2, '0')}</span><h2>{title}</h2><p>{description}</p></li>)}</ol></ContentContainer></section>
+</BaseLayout>

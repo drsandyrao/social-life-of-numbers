@@ -1,0 +1,29 @@
+---
+interface Props { variant?: 'journey' | 'field' | 'landscape'; label?: string; }
+const { variant = 'journey', label } = Astro.props;
+---
+<figure class:list={['data-motif', `data-motif--${variant}`]} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  {variant === 'journey' && (
+    <svg viewBox="0 0 560 220" role="img">
+      {label && <title>{label}</title>}
+      <path class="motif-line" d="M20 184 C120 176 144 116 220 126 S338 150 388 84 S475 36 540 24" />
+      <path class="motif-guide" d="M20 195H540" />
+      {[['20','184'],['108','164'],['184','126'],['266','137'],['348','120'],['416','65'],['486','38'],['540','24']].map(([cx, cy], index) => <circle class:list={['motif-dot', `motif-dot--${(index % 4) + 1}`]} cx={cx} cy={cy} r="6" />)}
+    </svg>
+  )}
+  {variant === 'field' && (
+    <svg viewBox="0 0 560 220" role="img">
+      {label && <title>{label}</title>}
+      {Array.from({ length: 32 }, (_, index) => <circle class:list={['motif-dot', `motif-dot--${(index % 4) + 1}`]} cx={30 + (index % 8) * 72} cy={28 + Math.floor(index / 8) * 56} r={index % 5 === 0 ? 7 : 4} />)}
+    </svg>
+  )}
+  {variant === 'landscape' && (
+    <svg viewBox="0 0 1200 280" preserveAspectRatio="none" role="img">
+      {label && <title>{label}</title>}
+      <path class="landscape landscape--sage" d="M0 162 C170 85 260 246 445 174 S720 56 930 160 S1110 205 1200 128 V280 H0Z" />
+      <path class="landscape landscape--ochre" d="M0 204 C145 132 312 255 490 196 S730 107 915 186 S1095 226 1200 170 V280 H0Z" />
+      <path class="landscape landscape--rose" d="M0 225 C180 146 326 206 478 235 S744 123 945 175 S1110 255 1200 202 V280 H0Z" />
+      <path class="landscape landscape--teal" d="M0 246 C170 215 285 282 465 250 S742 199 914 230 S1090 259 1200 238 V280 H0Z" />
+    </svg>
+  )}
+</figure>

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentContainer from '../components/ContentContainer.astro';
+import DataMotif from '../components/DataMotif.astro';
+
+const everydayNumbers = [
+  ['6:45 a.m.', 'When should I wake up?'],
+  ['22 minutes', 'Will I get there on time?'],
+  ['4.8 stars · 2,347 reviews', 'Is this place actually good?'],
+  ['40% chance of rain', 'Should I bring an umbrella?'],
+  ['$863,000', 'Could I afford to live here?'],
+  ['92% graduation rate', 'What does this tell me about the school?'],
+  ['+8.4%', 'How did my investment perform?'],
+];
+
+const destinations = [
+  ['01', 'Book', 'A guide to learning quantitative research in social work and the social sciences.', 'book/'],
+  ['02', 'Learn', 'Public quantitative learning pathways organized around ideas, decisions, and responsible claims.', 'learn/'],
+  ['03', 'Teaching', 'The pedagogical story of the project and the continuing development of SK704.', 'teaching/'],
+  ['04', 'Symposium', 'The annual virtual home for research in development, programs, abstracts, posters, and an evolving archive.', 'symposium/'],
+  ['05', 'Student Scholarship', 'A consent-centred and accessible home for student abstracts, posters, and public-facing work.', 'student-scholarship/'],
+];
+---
+<BaseLayout title="The Social Life of Numbers — A MAPS Lab public scholarship initiative" description="The Social Life of Numbers explores how numbers move through social life, quantitative learning, teaching, and public scholarship.">
+  <section class="public-hero" aria-labelledby="page-title">
+    <ContentContainer>
+      <p class="section-index public-hero__index" aria-hidden="true">01</p>
+      <div class="public-hero__identity"><p class="initiative-kicker">A MAPS Lab public scholarship initiative</p><p class="initiative-credit">Created by Dr. Sandy Rao</p></div>
+      <div class="public-hero__statement"><h1 id="page-title">Numbers are part <em>of social life.</em></h1><p>Numbers move through schedules, prices, ratings, forecasts, institutions, research, policy, and everyday decisions.</p></div>
+      <DataMotif variant="journey" label="A line and series of coloured points tracing the journey of a number" />
+    </ContentContainer>
+    <DataMotif variant="landscape" label="Layered translucent landscape forms in sage, rose, ochre, and teal" />
+  </section>
+
+  <section class="everyday-quantitative" aria-labelledby="everyday-title">
+    <ContentContainer>
+      <div class="argument-heading"><p class="section-index" aria-hidden="true">02</p><div><p class="eyebrow">Everyday quantitative reasoning</p><h2 id="everyday-title">You already think quantitatively.</h2></div></div>
+      <ol class="everyday-list">{everydayNumbers.map(([number, question], index) => <li class:list={[index % 2 === 1 && 'everyday-list__offset']}><p>{number}</p><h3>{question}</h3></li>)}</ol>
+      <div class="everyday-closing"><p>You already use numbers to describe, compare, estimate, predict, judge uncertainty, and make decisions.</p><p>You are learning the language for reasoning you already use.</p></div>
+    </ContentContainer>
+  </section>
+
+  <section class="quantitative-justice" aria-labelledby="justice-title">
+    <ContentContainer>
+      <div class="argument-heading"><p class="section-index" aria-hidden="true">03</p><div><p class="eyebrow">Participation and access</p><h2 id="justice-title">Quantitative knowledge is a justice issue.</h2></div></div>
+      <div class="justice-layout">
+        <div class="justice-lead"><p>Quantitative knowledge shapes who can read evidence, ask research questions, conduct studies, interpret claims, contribute to policy, and participate in decisions involving data.</p><p class="justice-statement">The Social Life of Numbers treats access to quantitative learning as a justice issue.</p></div>
+        <div><p>Opportunities to develop quantitative fluency are shaped by educational pathways, exposure, mentorship, institutional structures, disciplinary cultures, learning environments, and opportunities for practice.</p><p><strong>Quantitative justice</strong> describes equitable access to the knowledge, tools, opportunities, learning conditions, and methodological language needed to participate meaningfully in quantitative inquiry.</p><p class="references-note">References will be added as this concept develops.</p></div>
+      </div>
+      <DataMotif variant="field" label="A spacious field of varied data points representing participation in quantitative inquiry" />
+    </ContentContainer>
+  </section>
+
+  <section class="project-identity" aria-labelledby="project-title">
+    <ContentContainer>
+      <div class="argument-heading"><p class="section-index" aria-hidden="true">04</p><div><p class="eyebrow">The initiative</p><h2 id="project-title">The Social Life of Numbers</h2></div></div>
+      <div class="project-identity__body"><p>The Social Life of Numbers is a MAPS Lab public scholarship initiative created by Dr. Sandy Rao.</p><p>It brings together public scholarship, teaching, the book, quantitative learning resources, student scholarship, and the annual virtual Research-in-Development Symposium.</p><p>The project grows from an ongoing inquiry into how quantitative research is taught, learned, created, interpreted, communicated, and used.</p></div>
+      <DataMotif variant="journey" label="Connected data points moving across a fine line" />
+    </ContentContainer>
+  </section>
+
+  <section class="destinations" aria-labelledby="destinations-title">
+    <ContentContainer>
+      <div class="argument-heading destinations-heading"><p class="section-index" aria-hidden="true">05</p><div><p class="eyebrow">Project pathways</p><h2 id="destinations-title">Five places for learning, scholarship, and exchange.</h2></div></div>
+      <ol class="destination-list">{destinations.map(([number, title, description, path]) => <li><span>{number}</span><h3><a href={`${import.meta.env.BASE_URL}${path}`}>{title}</a></h3><p>{description}</p><span class="destination-arrow" aria-hidden="true">→</span></li>)}</ol>
+    </ContentContainer>
+  </section>
+
+  <section class="public-invitation" aria-labelledby="invitation-title">
+    <ContentContainer><div class="collaboration-layout"><figure class="collaboration-portrait"><img src={`${import.meta.env.BASE_URL}images/sandy-rao-numbers.png`} alt="Portrait of Dr. Sandy Rao composed from numbers and mathematical symbols." width="1166" height="1349" loading="lazy" /></figure><div><p class="eyebrow">Creator</p><h2 id="invitation-title">Created by Dr. Sandy Rao</h2><p>The Social Life of Numbers grows from my work as a social worker, researcher, educator, and lifelong learner of quantitative inquiry. This project carries that work forward through quantitative learning, public scholarship, and opportunities for scholars to pursue the questions they already care about.</p><p class="collaboration-copy">Interested in teaching with these resources, contributing to the project, or exploring a collaboration?</p><a class="editorial-link" href="mailto:srao@wlu.ca">srao@wlu.ca</a></div></div></ContentContainer>
+    <DataMotif variant="landscape" />
+  </section>
+</BaseLayout>

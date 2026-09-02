@@ -1,0 +1,11 @@
+---
+const base = import.meta.env.BASE_URL;
+const links = [['Book', 'book/'], ['Symposium', 'symposium/'], ['Learn', 'learn/'], ['Student Scholarship', 'student-scholarship/'], ['Teaching', 'teaching/']];
+---
+<footer class="site-footer">
+  <div class="container container--wide footer-inner footer-inner--public">
+    <div><p class="footer-title">The Social Life <span>of Numbers</span></p><p class="footer-copy">A MAPS Lab public scholarship initiative<br />Created by Dr. Sandy Rao</p></div>
+    <div class="footer-contact"><p>Interested in teaching with these resources, contributing to the project, or exploring a collaboration?</p><a href="mailto:srao@wlu.ca">srao@wlu.ca</a></div>
+    <nav aria-label="Footer navigation"><ul>{links.map(([label, path]) => <li><a href={`${base}${path}`}>{label}</a></li>)}</ul></nav>
+  </div>
+</footer>

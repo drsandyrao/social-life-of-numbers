@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentContainer from '../components/ContentContainer.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+<BaseLayout title="Book — The Social Life of Numbers" description="About The Social Life of Numbers, a guide to learning quantitative research in social work and the social sciences.">
+  <PageIntro eyebrow="Book" title="The Social Life of Numbers" introduction="A Guide to Learning Quantitative Research in Social Work and the Social Sciences, created by Dr. Sandy Rao." />
+  <section class="page-section"><ContentContainer><div class="book-overview"><figure class="book-cover"><img src={`${import.meta.env.BASE_URL}images/the-social-life-of-numbers-cover.png`} alt="Cover of The Social Life of Numbers: A Guide to Learning Quantitative Research in Social Work and the Social Sciences" width="1224" height="1584" /></figure><div><p class="eyebrow">Purpose and audience</p><h2>A guide for learning through questions.</h2><p class="page-lead">The book supports students, researchers, practitioners, and educators who want to understand how quantitative knowledge is created, interpreted, communicated, and used.</p><p>Its conceptual approach begins with research questions and follows the decisions that shape definitions, measurement, sampling, data, analysis, findings, and claims. Ethics, reflexivity, uncertainty, representation, and consequences remain present throughout.</p><a class="button button--primary book-download" href={`${import.meta.env.BASE_URL}downloads/the-social-life-of-numbers.pdf`} target="_blank" rel="noopener noreferrer">Read / Download the Book <span aria-hidden="true">↗</span></a></div></div></ContentContainer></section>
+</BaseLayout>

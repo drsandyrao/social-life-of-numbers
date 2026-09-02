@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentContainer from '../components/ContentContainer.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+<BaseLayout title="Student Scholarship — The Social Life of Numbers" description="A year-based archive for student abstracts, posters, and public-facing scholarship.">
+  <PageIntro eyebrow="Student Scholarship" title="Research shared with care." introduction="This area is developing as a year-based archive for student abstracts, posters, and public-facing scholarship, with consent and accessibility built into the publishing process." />
+  <section class="page-section"><ContentContainer><div class="scholarship-principles"><div><p class="eyebrow">Publishing process</p><h2>Consent, accessibility, and authorship guide every publication.</h2></div><div><p>Students choose whether their work appears here and which materials they wish to share.</p><p>Published work reflects each contributor’s authorship, preferences, and approval, with accessible formats built into the publishing process.</p></div></div></ContentContainer></section>
+  <section class="page-section page-section--paper-light"><ContentContainer><p class="eyebrow">Year-based archive</p><div class="archive-year"><p>2026</p><div><h2>Abstracts, posters, and public scholarship</h2><p>The 2026 archive will gather approved student materials through the publishing process described above.</p></div></div><p class="archive-note">Each year will extend this chronological archive.</p></ContentContainer></section>
+</BaseLayout>

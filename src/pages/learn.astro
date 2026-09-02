@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentContainer from '../components/ContentContainer.astro';
+import PageIntro from '../components/PageIntro.astro';
+const pathways = [['Measurement', 'Questions, concepts, definitions, indicators, and translation.'], ['Sampling', 'Populations, selection, inclusion, and the scope of claims.'], ['Descriptive reasoning', 'Patterns, distributions, summaries, and variation.'], ['Relationships', 'Associations among variables and the meanings they can support.'], ['Regression', 'Models, adjustment, prediction, and interpretation.'], ['Claims', 'The movement from findings to warranted statements.'], ['Uncertainty', 'Variation, precision, probability, and the boundaries of interpretation.'], ['Responsible quantitative inquiry', 'Ethics, representation, reflexivity, accountability, and consequences.']];
+---
+<BaseLayout title="Learn — The Social Life of Numbers" description="Public quantitative learning pathways from The Social Life of Numbers.">
+  <PageIntro eyebrow="Learn" title="Public quantitative learning" introduction="A growing collection of pathways for understanding how quantitative questions, decisions, analyses, and claims take shape." />
+  <section class="page-section"><ContentContainer><div class="pathway-intro"><h2>Begin with an idea, then follow its decisions.</h2><p>Each pathway will bring together concise explanations, examples, reflective prompts, and future interactive learning tools.</p></div><ol class="learning-pathways">{pathways.map(([title, description], index) => <li><span>{String(index + 1).padStart(2, '0')}</span><div><h2>{title}</h2><p>{description}</p><p class="future-label">Learning materials forthcoming</p></div></li>)}</ol></ContentContainer></section>
+</BaseLayout>

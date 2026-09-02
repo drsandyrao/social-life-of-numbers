@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentContainer from '../components/ContentContainer.astro';
+import PageIntro from '../components/PageIntro.astro';
+const studioSequence = ['Questions', 'Design', 'Sampling', 'Measurement', 'Data', 'Interpretation', 'Claims', 'Communication'];
+---
+<BaseLayout title="Teaching — The Social Life of Numbers" description="The pedagogical story of The Social Life of Numbers and SK704 Applied Quantitative Research Methods.">
+  <PageIntro eyebrow="Teaching" title="How quantitative research is taught and learned" introduction="The Social Life of Numbers grows from an ongoing inquiry into the teaching and learning of research." />
+
+  <section class="page-section creator-section" aria-labelledby="creator-title">
+    <ContentContainer>
+      <div class="teaching-portrait-layout">
+        <figure class="creator-portrait"><img src={`${import.meta.env.BASE_URL}images/sandy-rao-numbers.png`} alt="Portrait of Dr. Sandy Rao composed from numbers and mathematical symbols." width="1166" height="1349" /></figure>
+        <div class="creator-copy"><p class="eyebrow">Creator</p><h2 id="creator-title">Created by Dr. Sandy Rao</h2><p>The Social Life of Numbers grows from my work as a social worker, researcher, educator, and lifelong learner of quantitative inquiry. My teaching scholarship explores how educational environments can cultivate curiosity, confidence, agency, and engagement with research. This project carries that work forward through quantitative learning, public scholarship, and opportunities for scholars to develop the language and tools to pursue the questions they already care about.</p></div>
+      </div>
+    </ContentContainer>
+  </section>
+
+  <section class="page-section related-scholarship" aria-labelledby="scholarship-title">
+    <ContentContainer>
+      <div class="future-row"><div><p class="eyebrow">Scholarly foundations</p><h2 id="scholarship-title">Related scholarship</h2></div><p>These works provide scholarly foundations for the project’s approach to research education, quantitative inquiry, and philosophy of science.</p></div>
+      <ol class="publication-list">
+        <li><span>01</span><div><cite>Rao, S., &amp; Lee, Y. (2026). From Anxiety to Engagement: Transforming Social Work Research Education. <em>The Canadian Journal for the Scholarship of Teaching and Learning, 17</em>(1).</cite><a href="https://doi.org/10.5206/cjsotlrcacea.2026.1.18958" aria-label="DOI for From Anxiety to Engagement: Transforming Social Work Research Education">https://doi.org/10.5206/cjsotlrcacea.2026.1.18958</a></div></li>
+        <li><span>02</span><div><cite>Rao, S., Dimitropoulos, G., Milaney, K., Eurich, D. T., &amp; Patten, S. B. (2025). Navigating the “crossroads”: Critical realism as the middle path in critical social work research. <em>Journal of Social Work, 25</em>(6), 803–825.</cite><a href="https://doi.org/10.1177/14680173251318988" aria-label="DOI for Navigating the crossroads: Critical realism as the middle path in critical social work research">https://doi.org/10.1177/14680173251318988</a></div></li>
+      </ol>
+    </ContentContainer>
+  </section>
+
+  <section class="studio page-section page-section--teal"><ContentContainer><p class="eyebrow">SK704 Applied Quantitative Research Methods</p><h2>A doctoral research studio</h2><p>SK704 is organized around the connected decisions that move a study from an initial question toward public communication.</p><ol class="studio-sequence">{studioSequence.map((item, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{item}</li>)}</ol><p>The course culminates in the annual Social Life of Numbers Virtual Research-in-Development Symposium, where emerging studies are shared as works in progress through an accessible public scholarly gathering.</p></ContentContainer></section>
+
+  <section class="page-section page-section--paper-light"><ContentContainer><div class="future-row"><div><p class="eyebrow">Continuing development</p><h2>A growing record of teaching practice.</h2></div><p>Future additions will include reflections on teaching, course iterations, learning resources, and scholarship of teaching and learning.</p></div></ContentContainer></section>
+</BaseLayout>

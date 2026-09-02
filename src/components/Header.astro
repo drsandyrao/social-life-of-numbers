@@ -1,0 +1,10 @@
+---
+const base = import.meta.env.BASE_URL;
+const links = [['Book', 'book/'], ['Symposium', 'symposium/'], ['Learn', 'learn/'], ['Student Scholarship', 'student-scholarship/'], ['Teaching', 'teaching/']];
+---
+<header class="site-header">
+  <div class="container container--wide header-inner">
+    <a class="wordmark" href={base} aria-label="The Social Life of Numbers, home"><span>The Social Life</span><span>of <em>Numbers</em></span></a>
+    <nav aria-label="Primary navigation"><ul>{links.map(([label, path]) => <li><a href={`${base}${path}`}>{label}</a></li>)}</ul></nav>
+  </div>
+</header>
