@@ -341,6 +341,10 @@
   .section-index-list h2 { font-size: var(--step-2); }
   .section-index-list p { color: var(--color-ink-muted); }
 
+  .learning-context { display: grid; gap: var(--space-lg); margin-bottom: var(--space-4xl); padding: clamp(2rem, 6vw, 4.5rem); background: var(--color-sage); border-block: var(--rule); }
+  .learning-context h3 { max-width: 20ch; color: var(--color-rust-dark); font-size: var(--step-3); }
+  .learning-context > p:last-child { max-width: 60ch; color: var(--color-ink); font-size: var(--step-1); }
+
   .abstract-list { border-top: var(--rule); }
   .abstract-list > li { display: grid; grid-template-columns: minmax(10rem, .45fr) minmax(0, 1.55fr); gap: clamp(2rem, 7vw, 6rem); padding-block: var(--space-3xl); border-bottom: var(--rule); }
   .abstract-list__presenter { display: grid; align-content: start; gap: var(--space-md); }
