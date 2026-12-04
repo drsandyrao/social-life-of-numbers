@@ -68,6 +68,11 @@ const abstracts = [
       'Suicide bereavement can have profound emotional, relational, and social consequences, yet the grief experienced by Black families may be compounded by stigma, racialized barriers, and limited access to culturally responsive support. These experiences warrant greater attention in social work research, practice, and service planning. This proposed study will examine the bereavement experiences and support needs of Black adults in Ontario following the suicide death of a young adult family member aged 16–29. It will ask: What are the reported experiences and support needs of these adults, and how are disenfranchised grief and perceived social support associated with access to culturally responsive bereavement services? A cross-sectional, self-administered survey will be used with adults aged 18 and older who identify as Black, reside in Ontario, and have experienced this loss; family relationships will be self-defined and may include biological, adoptive, step, extended, and chosen family. Survey data will capture grief experiences, stigma and disenfranchisement, perceived social support, service awareness, accessibility and responsiveness, and unmet support needs, alongside relevant social and demographic characteristics. Findings may inform culturally safer bereavement services, strengthen social work responses, identify service gaps, and guide future community-informed research and policy.',
     ],
   },
+  {
+    presenter: 'Shameela Zaman',
+    title: 'Details forthcoming',
+    paragraphs: [],
+  },
 ];
 ---
 <BaseLayout title="Virtual Symposium — The Social Life of Numbers" description="The permanent home of the annual Social Life of Numbers Virtual Research-in-Development Symposium.">
@@ -78,9 +83,13 @@ const abstracts = [
       <div class="section-heading">
         <p class="eyebrow">2026 symposium</p>
         <h2 id="abstracts-title">Presentation abstracts</h2>
-        <p class="section-heading__description">Eight emerging researchers share quantitative studies in development.</p>
-        <p class="section-heading__description"><strong>About these abstracts:</strong> These are examples of students’ quantitative learning in SK704: Applied Quantitative Research Methods for Social Work. They reflect learning developed through <em>The Social Life of Numbers</em> and are not representations of students’ doctoral research.</p>
+        <p class="section-heading__description">Nine emerging researchers share quantitative studies in development.</p>
       </div>
+      <aside class="learning-context" aria-labelledby="learning-context-title">
+        <p class="eyebrow">Important context</p>
+        <h3 id="learning-context-title">These are learning projects, not students’ full research programs.</h3>
+        <p>These abstracts document course-based quantitative learning in SK704: Applied Quantitative Research Methods for Social Work. They are works in progress developed through <em>The Social Life of Numbers</em>. They do not represent students’ doctoral research, their full programs of scholarship, or the complete scope of their identities, commitments, and work as researchers.</p>
+      </aside>
       <ol class="abstract-list">
         {abstracts.map(({ presenter, title, paragraphs }, index) => (
           <li>
@@ -90,7 +99,7 @@ const abstracts = [
             </div>
             <article>
               <h3>{title}</h3>
-              <div class="abstract-list__copy">{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+              {paragraphs.length > 0 && <div class="abstract-list__copy">{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>}
             </article>
           </li>
         ))}
