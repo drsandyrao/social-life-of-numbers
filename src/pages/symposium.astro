@@ -2,101 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContentContainer from '../components/ContentContainer.astro';
 import PageIntro from '../components/PageIntro.astro';
-
-const abstracts = [
-  {
-    presenter: 'Fizza Abbas',
-    title: 'Whose Grief Is Grievable? Azadari and Institutional Recognition among Shi’a Muslim Community Mental Health Practitioners in Ontario',
-    paragraphs: [
-      'Each year, millions walk to Karbala, Iraq, to mourn Hussain ibn Ali, martyred there in 680 CE. For over thirteen centuries, Shi’a Muslims have carried this mourning as Azadari, grief held publicly, in community, as witness to injustice. Dominant bereavement frameworks cast grief as private and time-limited. Whether the knowledge this mourning carries counts as a professional resource is decided by institutional expectations, and no Canadian study has asked how practitioners experience that decision.',
-      'This proposed exploratory cross-sectional survey asks to what extent personal Azadari engagement is associated with Shi’a Muslim practitioners’ reported recognition and misrecognition in Ontario community mental health settings. From late May to mid-July 2028, 40 to 80 social workers, psychotherapists, and counsellors, reached through community partnership, will complete a 25-to-35-item online or paper survey co-developed with community stakeholders and pretested with advisors. Items will measure engagement, professional exposure, recognition, misrecognition, workplace conditions, and strategies and constraints, counting non-exposure and non-advocacy as meaningful responses.',
-      'Grounded in anti-oppressive social work and epistemic justice, the study offers descriptive and exploratory evidence on whose religious knowledge institutions recognize, informing practice, education, policy, and future measurement, with findings returning to the community first.',
-    ],
-  },
-  {
-    presenter: 'Philip Awere-Gambrah',
-    title: 'Perceived Discrimination and Trust in the Ontario Child Welfare System Among African Immigrant Fathers',
-    paragraphs: [
-      'Black kids and Black families are still significantly overrepresented in Ontario’s child welfare system, and this has led to concerns about anti-Black racism and institutional inequity. While there’s been research into the experience of Black families, the experience of African immigrant fathers has not been adequately studied. The proposed quantitative study will examine the relationship between perceived discrimination and trust in the child welfare system for African immigrant fathers.',
-      'The study takes a post-positivist approach with modified objectivism as its epistemology and critical realism as its ontology. The primary theoretical framework will be Procedural Justice Theory with Critical Race Theory as the secondary theoretical lens. Data will be collected via a cross-sectional online survey from 150–200 participants, recruited through purposive and snowball sampling. The survey will include the Everyday Discrimination Scale and measures of institutional trust. Data will be analysed using descriptive statistics, bivariate tests and multiple regression.',
-      'The study is designed to produce empirical insight into the experiences of African immigrant fathers and the relationship between discrimination and institutional trust. It seeks to address a gap in research on African immigrant fathers’ experiences. The findings have the potential to inform the development of culturally responsive child welfare policies and practices that will enhance institutional trust and lead to more equitable outcomes for Black children and families in Ontario.',
-    ],
-  },
-  {
-    presenter: 'Kadeam Cox',
-    title: 'From the Schoolyard to the Graveyard: Black Youth, School Pushout, and Fatal Violence Through Practitioner Perspectives',
-    paragraphs: [
-      'This descriptive quantitative cross-sectional study investigates the relationship between school pushout and exposure to serious targeted violence among Black male youth within the Greater Toronto and Hamilton Area (GTHA). While scholarship frequently focuses on the school-to-prison pipeline, the alternative trajectory of severe physical victimization and premature mortality remains critically underexamined in the Canadian context. Utilizing non-probability purposive and snowball sampling, this research examines retrospective case profiles (2016–2026) of Black male youth who experienced school pushout and serious targeted violence, as reported by school social workers and youth intervention practitioners. Participants will complete an online structured survey, and the resulting data will be analyzed quantitatively. The survey captures formal and informal pushout mechanisms, modalities of targeted violence, survival or fatality outcomes, final educational outcomes, and temporal windows of vulnerability following institutional exclusion. By quantifying these systemic trajectories, the study aims to render visible institutional deficiencies within educational systems, providing empirical evidence to inform structural interventions and policy reforms dedicated to protecting Black male youth.',
-    ],
-  },
-  {
-    presenter: 'Dillon Dodson',
-    title: 'Meaningful Work and Career Decision-Making Self-Efficacy Among Youth Experiencing Homelessness in Paid Animal-Shelter Employment',
-    paragraphs: [
-      'Youth experiencing homelessness face intersecting structural barriers to employment, including housing instability, discrimination, and unequal access to resources and opportunities. Employment may provide an important pathway toward social and economic inclusion, but obtaining a job does not necessarily mean experiencing work as meaningful, equitable, or supportive of future career development. This proposed cross-sectional survey study will examine the relationship between perceived meaningful work and career decision-making self-efficacy among youth aged 16–25 participating in a 12-week paid animal-shelter employment program in Toronto. The primary research question asks whether greater perceived meaningfulness of work is associated with greater career decision-making self-efficacy. An attempted census of approximately 20–30 participants across two program cohorts will complete a brief questionnaire near the end of their placement or upon early exit. Survey data will operationalize perceived meaningful work and career decision-making self-efficacy, alongside program exposure, employment and housing context, and optional social-position information. Findings will provide exploratory, context-specific evidence that may inform more equitable and meaningful youth-employment programming while avoiding causal claims or positioning individual self-efficacy as a solution to structural labour-market exclusion.',
-    ],
-  },
-  {
-    presenter: 'Shauna Livesey',
-    title: 'Reclaiming Our Stories: Perceived Changes in Self-Understanding Following Adult ADHD Diagnosis Among Indigenous Women',
-    paragraphs: [
-      'Receiving an attention-deficit/hyperactivity disorder (ADHD) diagnosis in adulthood may reshape how women understand their past experiences, relationships, and identities. However, limited research examines this phenomenon among Indigenous women whose diagnostic experiences may be shaped by colonialism, systemic inequities, gendered expectations, and cultural contexts. This proposed study asks: To what extent do First Nations, Métis, and Inuit women residing in the Peace Region of northwestern Alberta and northeastern British Columbia perceive changes in their understanding of past experiences following an ADHD diagnosis in adulthood? Using a quantitative, cross-sectional survey informed by Indigenous perspectives and relational accountability, the study will recruit approximately 50–100 Indigenous women diagnosed with ADHD at age 18 or older. Key constructs include the extent of perceived change, participants’ evaluations of change as positive, negative, mixed, or neutral, and areas of past experience associated with change, including childhood, education, relationships, parenting, mental health, and identity. An Indigenous Research and Practice Advisory Committee will guide research development, interpretation, and knowledge sharing. Findings may provide preliminary evidence to inform culturally responsive social work practice, ADHD assessment, post-diagnostic supports, and future Indigenous-centred research. The study seeks to recognize Indigenous women as knowledgeable about their own experiences while acknowledging the boundaries of quantitative inquiry.',
-    ],
-  },
-  {
-    presenter: 'Michelle Régnier',
-    title: 'Palliative and End-of-Life Care Priorities of Red River Métis Patients and Family Caregivers in Southern Manitoba: A Quantitative Cross-Sectional Survey',
-    paragraphs: [
-      'Background: Manitoba is the homeland of the Red River Métis. However, despite their significant presence, Métis palliative care often lacks distinctions-based health data, is dictated by political accountability requirements, and relies on deficit-focused, pan-Indigenous resources that fail to recognise local values and priorities.',
-      'Purpose: This proposed study aims to describe culturally responsive palliative care priorities among Red River Métis citizens living in southern Manitoba. The primary question asks how participants rate the importance of culturally responsive palliative care attributes and which attributes they view as their highest priorities.',
-      'Methods: This quantitative, cross-sectional survey will use purposive sampling to recruit Red River Métis adult citizens living in southern Manitoba. Eligible participants will be patients currently receiving palliative care or family caregivers who are currently providing or have provided palliative care. Participants will use questionnaires to rate the importance of attributes and select those they consider highest priority. These attributes could include access to culturally responsive care, home care coordination, addressing geographic and language barriers, and access to equipment and medication coverage.',
-      'Potential Contributions: Métis-specific findings could inform palliative care planning, service navigation, caregiver supports, and social work training and practice.',
-      'Governance and Accountability: Guided by a Red River Métis relational paradigm and the understanding that knowledge is situated within family, kinship, community, land, and lived experience. This study will be conducted under the Manitoba Métis Community Research Ethics Protocol and the Métis Health Research and Data Governance Principles. The community will co-lead the research design, co-develop questionnaire attributes, and define the study’s intended benefits. Proposed study items are illustrative.',
-    ],
-  },
-  {
-    presenter: 'Nzinga Walker',
-    title: 'Beyond the Loss: Suicide Bereavement, Social Support, and Service Access Among Black Adults in Ontario',
-    paragraphs: [
-      'Suicide bereavement can have profound emotional, relational, and social consequences, yet the grief experienced by Black families may be compounded by stigma, racialized barriers, and limited access to culturally responsive support. These experiences warrant greater attention in social work research, practice, and service planning. This proposed study will examine the bereavement experiences and support needs of Black adults in Ontario following the suicide death of a young adult family member aged 16–29. It will ask: What are the reported experiences and support needs of these adults, and how are disenfranchised grief and perceived social support associated with access to culturally responsive bereavement services? A cross-sectional, self-administered survey will be used with adults aged 18 and older who identify as Black, reside in Ontario, and have experienced this loss; family relationships will be self-defined and may include biological, adoptive, step, extended, and chosen family. Survey data will capture grief experiences, stigma and disenfranchisement, perceived social support, service awareness, accessibility and responsiveness, and unmet support needs, alongside relevant social and demographic characteristics. Findings may inform culturally safer bereavement services, strengthen social work responses, identify service gaps, and guide future community-informed research and policy.',
-    ],
-  },
-  {
-    presenter: 'Shameela Zaman',
-    title: 'Details forthcoming',
-    paragraphs: [],
-  },
-];
 ---
 <BaseLayout title="Virtual Symposium — The Social Life of Numbers" description="The permanent home of the annual Social Life of Numbers Virtual Research-in-Development Symposium.">
   <PageIntro eyebrow="Annual virtual symposium" title="Research in development, shared in public." introduction="The permanent home of the annual Social Life of Numbers Virtual Research-in-Development Symposium, an accessible public scholarly gathering." />
   <section class="page-section"><ContentContainer><div class="current-year"><p class="eyebrow">Current year · 2026</p><h2>The Social Life of Numbers Virtual Research-in-Development Symposium</h2><p>Emerging researchers gather virtually to share studies in development and make visible how questions, definitions, measurement, sampling, and methodological decisions shape the numbers research produces.</p><p class="event-line"><time datetime="2026-12-09">December 9, 2026</time><span>Virtual symposium</span><span>Wilfrid Laurier University</span></p></div></ContentContainer></section>
-  <section class="page-section page-section--paper-light" aria-labelledby="abstracts-title">
+  <section class="page-section page-section--paper-light" aria-labelledby="learning-context-title">
     <ContentContainer>
-      <div class="section-heading">
-        <p class="eyebrow">2026 symposium</p>
-        <h2 id="abstracts-title">Presentation abstracts</h2>
-        <p class="section-heading__description">Emerging researchers share quantitative studies in development.</p>
-      </div>
       <aside class="learning-context" aria-labelledby="learning-context-title">
         <p class="eyebrow">Important context</p>
-        <h3 id="learning-context-title">These are learning projects, not students’ full research programs.</h3>
-        <p>These abstracts document course-based quantitative learning in SK704: Applied Quantitative Research Methods for Social Work. They are works in progress developed through <em>The Social Life of Numbers</em>. They do not represent students’ doctoral research, their full programs of scholarship, or the complete scope of their identities, commitments, and work as researchers.</p>
+        <h2 id="learning-context-title">These are learning projects.</h2>
+        <p>The work shared through this symposium documents course-based quantitative learning in SK704: Applied Quantitative Research Methods for Social Work. These are works in progress developed through <em>The Social Life of Numbers</em>. They do not represent students’ doctoral research, their full programs of scholarship, or the complete scope of their identities, commitments, and work as researchers.</p>
       </aside>
-      <ol class="abstract-list">
-        {abstracts.map(({ presenter, title, paragraphs }, index) => (
-          <li>
-            <div class="abstract-list__presenter">
-              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <p>{presenter}</p>
-            </div>
-            <article>
-              <h3>{title}</h3>
-              {paragraphs.length > 0 && <div class="abstract-list__copy">{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>}
-            </article>
-          </li>
-        ))}
-      </ol>
     </ContentContainer>
   </section>
 </BaseLayout>
